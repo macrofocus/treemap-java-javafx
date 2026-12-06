@@ -7,6 +7,7 @@ tasks.compileJava {
     options.release.set(21)
 }
 
+// tag::repositories[]
 repositories {
     maven { url = uri("https://maven.macrofocus.com/releases") }
     mavenCentral()
@@ -16,6 +17,7 @@ repositories {
 
     google()
 }
+// end::repositories[]
 
 javafx {
     val javaFxVersion = project.property("javaFxVersion") as String
@@ -23,11 +25,13 @@ javafx {
     modules("javafx.graphics", "javafx.controls")
 }
 
-// Picks the javafx variants of the multiplatform modules (see "Multiple Targets Plan.md")
+// tag::attribute[]
+// Picks the javafx variants of the libraries of Macrofocus, which also have those of Compose, Android and the browser
 val frameworkAttribute = Attribute.of("mkui", String::class.java)
 configurations.all {
     attributes.attribute(frameworkAttribute, "javafx")
 }
+// end::attribute[]
 dependencies {
     val localDependencies = project.findProperty("localDependencies") as String?
     if(localDependencies != null && localDependencies.toBoolean()) {
@@ -36,11 +40,13 @@ dependencies {
         implementation(project(":mkui"))
         implementation(project(":treemap"))
     } else {
+        // tag::dependencies[]
         val macrofocusVersion = project.property("macrofocusVersion") as String
         implementation("org.macrofocus:macrofocus-common:$macrofocusVersion")
         implementation("org.molap:molap:$macrofocusVersion")
         implementation("org.mkui:mkui-javafx:$macrofocusVersion")
         implementation("com.treemap:treemap-javafx:$macrofocusVersion")
+        // end::dependencies[]
     }
 }
 

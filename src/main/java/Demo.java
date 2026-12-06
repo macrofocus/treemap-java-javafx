@@ -32,6 +32,12 @@ import java.util.Arrays;
 public class Demo extends Application {
     @Override
     public void start(Stage primaryStage) throws Exception {
+        // tag::licence[]
+        // The licence of the library (an app key from the App keys section of the account on treemap.com); without one, the views are marked
+        // com.macrofocus.licensing.MacrofocusLicensing.INSTANCE.register("MFL1.eyJ...");
+        // end::licence[]
+
+        // tag::model[]
         String json = new String(Demo.class.getResourceAsStream("Forbes Global 2000 - 2021.json").readAllBytes(), "UTF-8");
         DataFrame<Integer,String,Object> dataFrame = new JsonDataFrame(json);
         AbstractTreeMap<Integer,String> treeMap = new DefaultTreeMap<>(dataFrame);
@@ -66,7 +72,9 @@ public class Demo extends Application {
         companySettings.setLabelingResizeTextToFitShape(true);
         companySettings.setLabelingVerticalAlignment(EnhancedLabel.CENTER);
         companySettings.setLabelingHorizontalAlignment(EnhancedLabel.CENTER);
+        // end::model[]
 
+        // tag::component[]
         Pane configuration = createConfiguration(model, settings);
 
         SplitPane splitPane = new SplitPane(configuration, treeMap.getComponent().getNativeComponent());
@@ -82,6 +90,7 @@ public class Demo extends Application {
         primaryStage.setTitle("TreeMap");
         primaryStage.setScene(new Scene(root, 1024.0, 768.0));
         primaryStage.show();
+        // end::component[]
     }
 
     @NotNull
@@ -115,6 +124,7 @@ public class Demo extends Application {
         }
     }
 
+    // tag::size[]
     private static Node createSizeComboBox(TreeMapModel<AbstractTreeMapNode<Integer, String>, Integer, String> model, TreeMapSettings<String> settings) {
         final SingleSelectionSingleSelectionModel<String> selectionModel = new SingleSelectionSingleSelectionModel<>(settings.getSizeColumnSelection(), model.getSizeColumns());
         final ComboBox<String> comboBox = new ComboBox<String>(selectionModel.getList());
@@ -122,6 +132,7 @@ public class Demo extends Application {
         comboBox.setSelectionModel(selectionModel);
         return comboBox;
     }
+    // end::size[]
 
     private static Node createColorComboBox(TreeMapModel<AbstractTreeMapNode<Integer, String>, Integer, String> model, TreeMapSettings<String> settings) {
         final SingleSelectionSingleSelectionModel<String> selectionModel = new SingleSelectionSingleSelectionModel<>(settings.getColorColumnSelection(), model.getColorColumns());
