@@ -1,5 +1,11 @@
 import com.macrofocus.common.properties.MutableProperty;
 import com.treemap.*;
+import com.treemap.algorithm.Algorithm;
+import com.treemap.algorithm.AlgorithmFactory;
+import com.treemap.rendering.Rendering;
+import com.treemap.rendering.RenderingFactory;
+import com.treemap.settings.TreeMapColumnSettings;
+import com.treemap.settings.TreeMapSettings;
 import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.scene.Node;
