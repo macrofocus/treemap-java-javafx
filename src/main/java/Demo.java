@@ -1,3 +1,4 @@
+import com.macrofocus.common.properties.MutableProperty;
 import com.treemap.*;
 import javafx.application.Application;
 import javafx.geometry.Insets;
@@ -110,6 +111,9 @@ public class Demo extends Application {
         configuration.add(new Label("Color:"), 0, row);
         configuration.add(createColorComboBox(model, settings), 1, row);
         row++;
+        configuration.add(new Label("Algorithm:"), 0, row);
+        configuration.add(createAlgorithmComboBox(settings.getDefaultColumnSettings()), 1, row);
+        row++;
         configuration.add(new Label("Rendering:"), 0, row);
         configuration.add(createRenderingComboBox(settings), 1, row);
         return configuration;
@@ -139,6 +143,20 @@ public class Demo extends Application {
         final ComboBox<String> comboBox = new ComboBox<String>(selectionModel.getList());
         comboBox.getSelectionModel().select(settings.getColorColumnSelection().getSelected());
         comboBox.setSelectionModel(selectionModel);
+        return comboBox;
+    }
+
+    // The layout of the groups and items (Squarified, Strip, Circular, Voronoi…), that of every level unless a level sets
+    // its own
+    private static Node createAlgorithmComboBox(TreeMapColumnSettings settings) {
+        final MutableProperty<Algorithm> algorithm = settings.getAlgorithmProperty();
+        final ComboBox<Algorithm> comboBox = new ComboBox<Algorithm>();
+        comboBox.getItems().setAll(AlgorithmFactory.Companion.getInstance().getAlgorithms());
+        comboBox.setValue(algorithm.getValue());
+        comboBox.valueProperty().addListener((observable, previous, chosen) -> {
+            if (chosen != null && chosen != algorithm.getValue()) algorithm.setValue(chosen);
+        });
+        algorithm.addPropertyListener(event -> comboBox.setValue(algorithm.getValue()));
         return comboBox;
     }
 
