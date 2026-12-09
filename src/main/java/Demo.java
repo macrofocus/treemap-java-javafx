@@ -151,7 +151,7 @@ public class Demo extends Application {
     private static Node createAlgorithmComboBox(TreeMapColumnSettings settings) {
         final MutableProperty<Algorithm> algorithm = settings.getAlgorithmProperty();
         final ComboBox<Algorithm> comboBox = new ComboBox<Algorithm>();
-        comboBox.getItems().setAll(AlgorithmFactory.getInstance().getAlgorithms());
+        comboBox.getItems().setAll(AlgorithmFactory.getInstance().getEntries());
         comboBox.setValue(algorithm.getValue());
         comboBox.valueProperty().addListener((observable, previous, chosen) -> {
             if (chosen != null && chosen != algorithm.getValue()) algorithm.setValue(chosen);
@@ -162,7 +162,7 @@ public class Demo extends Application {
 
     private static Node createRenderingComboBox(TreeMapSettings<String> settings) {
         final ComboBox<Rendering> comboBox = new ComboBox<Rendering>();
-        final SingleSelectionSingleSelectionModel<Rendering> selectionModel = new SingleSelectionSingleSelectionModel<>(settings.getRenderingSelection(), RenderingFactory.getInstance().getRenderings());
+        final SingleSelectionSingleSelectionModel<Rendering> selectionModel = new SingleSelectionSingleSelectionModel<>(settings.getRenderingSelection(), RenderingFactory.getInstance().getEntries());
         comboBox.setItems(selectionModel.getList());
         comboBox.getSelectionModel().select(settings.getRenderingSelection().getSelected());
         comboBox.setSelectionModel(selectionModel);
