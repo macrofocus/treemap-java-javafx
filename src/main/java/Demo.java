@@ -47,7 +47,7 @@ public class Demo extends Application {
         TreeMapSettings<String> settings = model.getSettings();
 
         // General
-        settings.setRendering(RenderingFactory.getFLAT());
+        settings.setRendering(RenderingFactory.FLAT);
 
         // Group by
         settings.setGroupByColumns(Arrays.asList("Sector", "Industry"));
@@ -151,7 +151,7 @@ public class Demo extends Application {
     private static Node createAlgorithmComboBox(TreeMapColumnSettings settings) {
         final MutableProperty<Algorithm> algorithm = settings.getAlgorithmProperty();
         final ComboBox<Algorithm> comboBox = new ComboBox<Algorithm>();
-        comboBox.getItems().setAll(AlgorithmFactory.Companion.getInstance().getAlgorithms());
+        comboBox.getItems().setAll(AlgorithmFactory.getInstance().getAlgorithms());
         comboBox.setValue(algorithm.getValue());
         comboBox.valueProperty().addListener((observable, previous, chosen) -> {
             if (chosen != null && chosen != algorithm.getValue()) algorithm.setValue(chosen);
