@@ -28,7 +28,8 @@ import org.mkui.javafx.HorizontalHierarchicalComboBox;
 import org.mkui.javafx.Orientation;
 import org.mkui.javafx.SingleSelectionSingleSelectionModel;
 import org.mkui.javafx.VerticalHierarchicalComboBox;
-import org.mkui.labeling.EnhancedLabel;
+import com.treemap.HorizontalAlignment;
+import com.treemap.VerticalAlignment;
 import org.mkui.palette.FixedPalette;
 import org.mkui.palette.PaletteFactory;
 import org.molap.dataframe.DataFrame;
@@ -77,8 +78,8 @@ public class Demo extends Application {
         companySettings.setLabelingFont(new CPFont(new Font("Helvetica", 9.0), FontWeight.NORMAL, FontPosture.REGULAR).getNativeFont()); // 9 points is the minimum size that will be displayed
         companySettings.setLabelingMinimumCharactersToDisplay(5);
         companySettings.setLabelingResizeTextToFitShape(true);
-        companySettings.setLabelingVerticalAlignment(EnhancedLabel.CENTER);
-        companySettings.setLabelingHorizontalAlignment(EnhancedLabel.CENTER);
+        companySettings.setLabelingVerticalAlignment(VerticalAlignment.Center);
+        companySettings.setLabelingHorizontalAlignment(HorizontalAlignment.Center);
         // end::model[]
 
         // tag::component[]
