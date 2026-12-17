@@ -26,12 +26,14 @@ import org.mkui.colormap.MutableColorMap;
 import org.mkui.font.crossplatform.CPFont;
 import org.mkui.javafx.HorizontalHierarchicalComboBox;
 import org.mkui.javafx.Orientation;
-import org.mkui.javafx.SingleSelectionSingleSelectionModel;
+import org.mkui.javafx.PropertySingleSelectionModel;
 import org.mkui.javafx.VerticalHierarchicalComboBox;
 import com.treemap.HorizontalAlignment;
 import com.treemap.VerticalAlignment;
 import org.mkui.palette.FixedPalette;
 import org.mkui.palette.PaletteFactory;
+import org.mkui.selection.SelectionProperty;
+import org.mkui.selection.SingleSelectionProperty;
 import org.molap.dataframe.DataFrame;
 import org.molap.dataframe.JsonDataFrame;
 
@@ -129,15 +131,15 @@ public class Demo extends Application {
     @NotNull
     private static Node createGroupBy(Orientation orientation, TreeMapModel<AbstractTreeMapNode<Integer, String>, Integer, String> model, TreeMapSettings<String> settings) {
         if(orientation == Orientation.Vertical) {
-            return new VerticalHierarchicalComboBox<String>(settings.getGroupByColumnsSelection(), model.getGroupByColumns());
+            return new VerticalHierarchicalComboBox<String>(new SelectionProperty<>(settings.getGroupByColumnsSelection()), model.getGroupByColumns());
         } else {
-            return new HorizontalHierarchicalComboBox<String>(settings.getGroupByColumnsSelection(), model.getGroupByColumns());
+            return new HorizontalHierarchicalComboBox<String>(new SelectionProperty<>(settings.getGroupByColumnsSelection()), model.getGroupByColumns());
         }
     }
 
     // tag::size[]
     private static Node createSizeComboBox(TreeMapModel<AbstractTreeMapNode<Integer, String>, Integer, String> model, TreeMapSettings<String> settings) {
-        final SingleSelectionSingleSelectionModel<String> selectionModel = new SingleSelectionSingleSelectionModel<>(settings.getSizeColumnSelection(), model.getSizeColumns());
+        final PropertySingleSelectionModel<String> selectionModel = new PropertySingleSelectionModel<>(new SingleSelectionProperty<>(settings.getSizeColumnSelection()), model.getSizeColumns());
         final ComboBox<String> comboBox = new ComboBox<String>(selectionModel.getList());
         comboBox.getSelectionModel().select(settings.getSizeColumnSelection().getSelected());
         comboBox.setSelectionModel(selectionModel);
@@ -146,7 +148,7 @@ public class Demo extends Application {
     // end::size[]
 
     private static Node createColorComboBox(TreeMapModel<AbstractTreeMapNode<Integer, String>, Integer, String> model, TreeMapSettings<String> settings) {
-        final SingleSelectionSingleSelectionModel<String> selectionModel = new SingleSelectionSingleSelectionModel<>(settings.getColorColumnSelection(), model.getColorColumns());
+        final PropertySingleSelectionModel<String> selectionModel = new PropertySingleSelectionModel<>(new SingleSelectionProperty<>(settings.getColorColumnSelection()), model.getColorColumns());
         final ComboBox<String> comboBox = new ComboBox<String>(selectionModel.getList());
         comboBox.getSelectionModel().select(settings.getColorColumnSelection().getSelected());
         comboBox.setSelectionModel(selectionModel);
@@ -169,7 +171,7 @@ public class Demo extends Application {
 
     private static Node createRenderingComboBox(TreeMapSettings<String> settings) {
         final ComboBox<Rendering> comboBox = new ComboBox<Rendering>();
-        final SingleSelectionSingleSelectionModel<Rendering> selectionModel = new SingleSelectionSingleSelectionModel<>(settings.getRenderingSelection(), RenderingFactory.getInstance().getEntries());
+        final PropertySingleSelectionModel<Rendering> selectionModel = new PropertySingleSelectionModel<>(new SingleSelectionProperty<>(settings.getRenderingSelection()), RenderingFactory.getInstance().getEntries());
         comboBox.setItems(selectionModel.getList());
         comboBox.getSelectionModel().select(settings.getRenderingSelection().getSelected());
         comboBox.setSelectionModel(selectionModel);
